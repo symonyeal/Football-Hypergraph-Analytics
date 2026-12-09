@@ -74,7 +74,7 @@ group is the set of its members' roles.
 
 ## 6. Sources
 
-- Murakami and Uno (2014), MMCS, *Discrete Applied Mathematics* 170; implementation `symonyeal/Minimal-Metabolic-Interventions` at `a807469`.
+- Murakami and Uno (2014), MMCS, *Discrete Applied Mathematics* 170; implementation `symonyeal/Optimization-Kernels` crate `transversal` at `85f73d2` (moved unchanged from `symonyeal/Minimal-Metabolic-Interventions` at `a807469`).
 - Josephs and Upton, *Hypergraph adjusted plus-minus*, J. Quant. Anal. Sports 22(1), 2026, doi:10.1515/jqas-2024-0057 (lineup study, gated).
 - Decroos, Bransen, Van Haaren and Davis, *Actions speak louder than goals*, KDD 2019 (VAEP; sequence study).
 - GUDHI 3.13 alpha complex documentation.

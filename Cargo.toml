@@ -3,7 +3,7 @@ name = "fha"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.89"
-description = "Minimal transversals of football attacking-group families, by MMCS from the mcs crate"
+description = "Minimal transversals of football attacking-group families, by MMCS from the transversal crate of Optimization-Kernels"
 license = "MIT"
 repository = "https://github.com/symonyeal/Football-Hypergraph-Analytics"
 publish = false
@@ -13,7 +13,7 @@ name = "tr"
 path = "src/main.rs"
 
 [dependencies]
-mcs = { git = "https://github.com/symonyeal/Minimal-Metabolic-Interventions", rev = "a807469ac76c4513eb1461c5b0b6e8accb210280" }
+mcs = { package = "transversal", git = "https://github.com/symonyeal/Optimization-Kernels", rev = "85f73d256bb91ebe6d18e2df3fc2da987e1ad66a" }
 
 [profile.release]
 opt-level = 3
