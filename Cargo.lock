@@ -12,4 +12,4 @@ dependencies = [
 [[package]]
 name = "transversal"
 version = "0.1.0"
-source = "git+https://github.com/symonyeal/Optimization-Kernels?rev=85f73d256bb91ebe6d18e2df3fc2da987e1ad66a#85f73d256bb91ebe6d18e2df3fc2da987e1ad66a"
+source = "git+https://github.com/symonyeal/Optimization-Factory?rev=5a65e9793e65f10fc1a51561633a2dba0713a756#5a65e9793e65f10fc1a51561633a2dba0713a756"
