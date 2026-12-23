@@ -25,19 +25,22 @@ def test_metres():
     assert metres([120.0, 80.0]) == (105.0, 68.0)
 
 
-def test_attack_group_last_three_distinct_up_to_first_shot():
+# Attack group last three distinct up to first shot.
+def test_attack():
     (g,) = attack_groups(SEQ)
     assert g["team"] == 10
     assert g["A"] == frozenset({1, 3, 2})
     assert abs(g["xg"] - 0.6) < 1e-12
 
 
-def test_no_group_without_open_play_shot():
+# No group without open play shot.
+def test_penalty():
     pen = ev(5, "Shot", 10, 1, shot={"statsbomb_xg": 0.76, "type": {"name": "Penalty"}})
     assert attack_groups([P(0, 1, 2), pen]) == []
 
 
-def test_cutoff_after_third_non_shot_action():
+# Cutoff after third non shot action.
+def test_cutoff():
     c = cutoff(SEQ)
     assert c["alive"] and c["y"] == 1 and c["P"] == frozenset({1, 2, 3})
     early = [P(0, 1, 2), ev(1, "Shot", 10, 2, **SHOT), P(2, 2, 3), P(3, 3, 1)]
@@ -48,7 +51,8 @@ def test_cutoff_after_third_non_shot_action():
     assert cutoff(quiet)["alive"] and cutoff(quiet)["y"] == 0
 
 
-def test_stints_split_at_substitutions():
+# Stints split at substitutions.
+def test_stints():
     from fha.sb import stints
 
     def pl(i, a, b):
@@ -66,7 +70,8 @@ def test_stints_split_at_substitutions():
     assert S[0]["manpower"] == 0
 
 
-def test_stints_respect_periods():
+# Stints respect periods.
+def test_stint_periods():
     from fha.sb import stints, u
     lu = [{"team_id": 10, "lineup": [{"player_id": 1, "positions": [{"from": "00:00", "to": None, "from_period": 1, "to_period": None}]}]},
           {"team_id": 20, "lineup": [{"player_id": 4, "positions": [{"from": "00:00", "to": None, "from_period": 1, "to_period": None}]}]}]

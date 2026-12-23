@@ -11,5 +11,6 @@ def test_three_verdicts():
     assert three(-0.01, 0.05, 0.02) == "undetermined"
 
 
-def test_holm_matches_hand_calculation():
+# Holm matches hand calculation.
+def test_holm():
     assert [round(x, 10) for x in holm([0.01, 0.04, 0.03])] == [0.03, 0.06, 0.06]

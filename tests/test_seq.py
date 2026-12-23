@@ -7,14 +7,16 @@ from sklearn.metrics import log_loss
 from fha.seq import design, features, motif, zone
 
 
-def test_design_keeps_indicators_binary():
+# Design keeps indicators binary.
+def test_design():
     Xtr, Xte, names = design([{"p=1": 1, "v:x": 50.0}, {"v:x": -100.0}], [{"p=1": 1, "v:x": 10.0}])
     j, k = names.index("p=1"), names.index("v:x")
     assert Xtr[0, j] == 1 and Xte[0, j] == 1
     assert np.isclose(abs(Xtr[:, [k]].toarray()).max(), 1.0)
 
 
-def test_rare_noise_indicators_do_not_wreck_held_out_loss():
+# Rare noise indicators do not wreck held out loss.
+def test_rare_noise():
     # 2,000 rows, one informative context indicator, 400 noise indicators seen about 5 times each.
     g = np.random.default_rng(0)
     def rows(n):
@@ -45,16 +47,19 @@ def a(player, typ="Pass", to=None, loc=(30.0, 50.0)):
 FIRST = [a(1, to=2, loc=(10.0, 70.0)), a(2, "Carry"), a(2, to=7)]
 
 
-def test_zone_grid_6_by_4():
+# Zone grid 6 by 4.
+def test_zone():
     assert zone([0.0, 0.0]) == "z0_0" and zone([119.9, 79.9]) == "z5_3" and zone([120.0, 80.0]) == "z5_3"
 
 
-def test_motif_is_actor_pattern():
+# Motif is actor pattern.
+def test_motif():
     assert motif(FIRST) == "ABB"
     assert motif([a(1), a(2), a(1)]) == "ABA"
 
 
-def test_feature_blocks():
+# Feature blocks.
+def test_feature():
     ctx = {"pattern": "Regular Play", "diff": 3, "minute": 47, "home": 1}
     f = features(FIRST, ctx, frozenset({1, 2, 7}))
     assert f[0] == {"z0_3": 1, "pp=Regular Play": 1, "diff=2": 1, "min=3": 1, "home": 1}

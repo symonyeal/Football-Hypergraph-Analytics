@@ -11,12 +11,14 @@ EQUI = np.array([[0, 0], [2, 0], [1, sqrt(3)]], float)
 OBTUSE = np.array([[0, 0], [4, 0], [2, 0.5]], float)
 
 
-def test_gap_is_longest_mst_edge():
+# Gap is longest mst edge.
+def test_gap_mst():
     assert isclose(gap(np.array([[0, 0], [3, 0], [3, 4]], float)), 4.0)
     assert isclose(gap(SQUARE), 2.0)
 
 
-def test_hole_is_largest_inner_circumradius():
+# Hole is largest inner circumradius.
+def test_hole_circumradius():
     r, u = hole(SQUARE)
     assert isclose(r, sqrt(2)) and np.allclose(u, [1, 1])
     assert isclose(hole(EQUI)[0], 2 / sqrt(3))
@@ -24,7 +26,8 @@ def test_hole_is_largest_inner_circumradius():
     assert hole(OBTUSE)[0] == 0.0
 
 
-def test_h1_longest_alpha_bar_in_metres():
+# H1 longest alpha bar in metres.
+def test_h1():
     assert isclose(h1(SQUARE), sqrt(2) - 1, abs_tol=1e-9)
     assert isclose(h1(EQUI), 2 / sqrt(3) - 1, abs_tol=1e-9)
     assert h1(OBTUSE) == 0.0

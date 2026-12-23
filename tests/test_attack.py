@@ -10,6 +10,7 @@ FANO = [{0, 1, 2}, {0, 3, 4}, {0, 5, 6}, {1, 3, 5}, {1, 4, 6}, {2, 3, 6}, {2, 4,
 STAR = [{0, 1}, {0, 2}, {0, 3}]
 
 
+# Minimum transversals.
 def test_minimum_transversals():
     assert minimum(C4, 4) == [(0, 2), (1, 3)]
     assert minimum(K3, 3) == [(0, 1), (0, 2), (1, 2)]
@@ -18,7 +19,8 @@ def test_minimum_transversals():
     assert minimum([], 3) == [()]
 
 
-def test_tau_star_and_dual():
+# Tau star and dual.
+def test_tau_star():
     for F, n, v in [(C4, 4, 2.0), (K3, 3, 1.5), (FANO, 7, 7 / 3), (STAR, 4, 1.0)]:
         t, x, y = tau_star(F, n)
         assert isclose(t, v, abs_tol=1e-9)
@@ -34,7 +36,8 @@ def test_nu():
     assert nu([{0}, {1}, {0, 1}], 2)[0] == 2
 
 
-def test_cov_weighted_uses_full_family():
+# Cov weighted uses full family.
+def test_cov_weighted():
     F = [{0, 1}, {2}, {3}, {0, 1}]
     w = [3.0, 2.0, 1.0, 1.0]
     s, T = cov(F, w, 4, 1)
@@ -45,7 +48,8 @@ def test_cov_weighted_uses_full_family():
     assert covered((), F, w) == 0.0
 
 
-def test_agg_sums_possessions_and_xg_per_distinct_group():
+# Agg sums possessions and xg per distinct group.
+def test_agg_groups():
     from fha.attack import agg
     G = [(frozenset({3, 1}), 0.2), (frozenset({1, 3}), 0.1), (frozenset({2}), 0.5)]
     assert sorted(agg(G)) == [[[1, 3], 2, 0.30000000000000004], [[2], 1, 0.5]]

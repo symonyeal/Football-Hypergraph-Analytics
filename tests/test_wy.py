@@ -17,14 +17,16 @@ EV = [e(1, "Pass", 1, 11), e(2, "Pass", 1, 12), e(3, "Duel", 2, 21, "Ground defe
       e(8, "Pass", 1, 11), e(9, "Free Kick", 1, 15, "Penalty")]
 
 
-def test_possessions_split_on_team_change_and_period():
+# Possessions split on team change and period.
+def test_possession_split():
     P = possessions(EV)
     assert [[x["id"] for x in p] for p in P] == [[1, 2, 4, 5, 6], [7], [8, 9]]
     two = [e(1, "Pass", 1, 11, period="1H"), e(2, "Pass", 1, 12, period="2H")]
     assert len(possessions(two)) == 2
 
 
-def test_a_lone_uncontrolled_opponent_touch_does_not_end_the_possession():
+# A lone uncontrolled opponent touch does not end the possession.
+def test_lone_touch():
     # team 1 passes, team 2 deflects once (a touch, not an accurate pass), team 1 recovers and shoots
     ev = [e(1, "Pass", 1, 11), e(2, "Others on the ball", 2, 21, "Touch"), e(3, "Pass", 1, 12), e(4, "Shot", 1, 13, "Shot")]
     (p,) = possessions(ev)
@@ -36,19 +38,22 @@ def test_a_lone_uncontrolled_opponent_touch_does_not_end_the_possession():
     assert len(possessions(ev2)) == 3
 
 
-def test_attack_group_last_three_distinct_actors_up_to_first_open_play_shot():
+# Attack group last three distinct actors up to first open play shot.
+def test_attack():
     (g,) = attack_groups(EV)
     assert g["team"] == 1 and g["A"] == frozenset({"w14", "w13", "w12"})
     assert g["shots"] == [shot(EV[5])]
 
 
-def test_unescape_names():
+# Unescape names.
+def test_unescape():
     from fha.wy import unescape
     assert unescape("Ayoze P" + chr(92) + "u00e9rez") == "Ayoze Pérez"
     assert unescape("Neymar") == "Neymar"
 
 
-def test_shot_features_in_metres():
+# Shot features in metres.
+def test_shot():
     d, a, head, goal = shot(EV[5])
     x, y = 90 * 105 / 100, 50 * 68 / 100
     assert isclose(d, hypot(105 - x, 34 - y)) and head == 1 and goal == 1
